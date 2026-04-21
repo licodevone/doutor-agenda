@@ -18,6 +18,8 @@ $ npx create-next-app@15.3.2 doutor-agenda
 
 ![alt text](image-4.png)
 
+![alt text](image-21.png)
+
 ## Plugins
 
 - Ajuda a ordenar as classes CSS, caso a gente coloque em ordem errada.
@@ -48,7 +50,7 @@ $ npm i eslint-plugin-simple-import-sort@12.1.1
 
 ![alt text](image-8.png)
 
-```js
+```ts
 import { FlatCompat } from "@eslint/eslintrc";
 import simpleImportSort from "eslint-plugin-simple-import-sort";
 import { dirname } from "path";
@@ -79,7 +81,7 @@ export default eslintConfig;
 
 - Correções automáticas inserindo a pasta .vscode, criar o arquivo settings.json e inserir os dados abaixo:
 
-```js
+```ts
 {
   "eslint.workingDirectories": [
     {
@@ -112,13 +114,100 @@ export default eslintConfig;
 ## Drizzle ORM e biblioteca do Postgres instalação
 
 ```sh
-a$ npm i drizzle-orm@0.43.1 pg@8.15.6
+$ npm i drizzle-orm@0.43.1 pg@8.15.6
 ```
+
 ![alt text](image-12.png)
 
 ```sh
-a$ npm i drizzle-orm@0.43.1 pg@8.15.6
+$ npm i -D drizzle-kit@0.31.1
 ```
 
 ![alt text](image-13.png)
 
+```sh
+$ npm install dotenv@16.5.0
+```
+
+![alt text](image-15.png)
+
+```sh
+$ docker compose up -d
+```
+
+![alt text](image-16.png)
+
+```sh
+$ npx drizzle-kit push
+```
+
+![alt text](image-17.png)
+
+```sh
+$ npx drizzle-kit studio
+```
+
+![alt text](image-18.png)
+
+> https://orm.drizzle.team/docs/sql-schema-declaration
+
+- criar os arquivos
+
+drizzle.config.ts
+
+```ts
+import { defineConfig } from "drizzle-kit";
+
+export default defineConfig({
+  out: "./drizzle",
+  schema: "./src/db/schema.ts",
+  dialect: "postgresql",
+  dbCredentials: {
+    url: process.env.DATABASE_URL!,
+  },
+});
+```
+
+## Shadcn
+
+> https://ui.shadcn.com/create
+
+```sh
+$ npm install -g shadcn-ui
+```
+
+![alt text](image-19.png)
+
+```sh
+$ npx shadcn@latest init
+```
+
+- opções escolhidas foram Radix e Nova
+
+![alt text](image-20.png)
+
+- É criado o arquivo componentes.json
+
+- Escolher as estilizações e cores
+
+No prejeto esta 8 rem e equivale a 5px radius css
+
+![alt text](image-22.png)
+
+> https://v3.shadcn.com/themes
+
+copia a palheta de cores desejada
+
+![alt text](image-23.png)
+
+Excluo o root e o dark
+
+e insiro o copiado
+
+![alt text](image-24.png)
+
+![alt text](image-25.png)
+
+- A cor do botão era preta e mudou para azul
+
+![alt text](image-26.png)
